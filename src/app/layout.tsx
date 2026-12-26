@@ -9,13 +9,41 @@ import { Button } from "@/components/ui/button";
 import { getWorkspaceContext } from "@/lib/workspace";
 import "./globals.css";
 
+const appUrl =
+  process.env.NEXT_PUBLIC_APP_URL || "https://devproof-eta.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(appUrl),
   title: {
-    default: "DevProof",
+    default: "DevProof — Proof-of-Work Developer Network & Engineering OS",
     template: "%s · DevProof",
   },
   description:
-    "Proof-of-Solution developer network and private Engineering OS for organizations.",
+    "Pure-tech developer network with Proof-of-Solution Q&A, Code Karma, Intercollege Hackathons, Transparent LPA Jobs, and isolated Private Organization Pods.",
+  keywords: [
+    "developer network",
+    "proof of work",
+    "code karma",
+    "intercollege hackathons",
+    "transparent lpa jobs",
+    "notice period relay",
+    "engineering os",
+    "zero kt handover",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "DevProof",
+    title: "DevProof — Show Your Proof, Not Your Pitch",
+    description:
+      "Pure-tech Q&A, Intercollege Hackathons, Transparent LPA Jobs, and Private Organization Engineering Pods.",
+    url: appUrl,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DevProof — Proof-of-Work Developer Network",
+    description:
+      "Proof-of-Solution Q&A, Code Karma, Intercollege Hackathons, and Private Org Pods.",
+  },
   manifest: "/manifest.json",
   applicationName: "DevProof",
   appleWebApp: {

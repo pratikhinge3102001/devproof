@@ -1,0 +1,34 @@
+name: Supabase Free-Tier Keep-Alive
+
+on:
+  schedule:
+    # Runs every 4 days at 00:00 UTC to prevent Supabase free-tier database pause (7-day inactivity limit)
+    - cron: "0 0 */4 * *"
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping DevProof /api/health
+        run: |
+          if [ -z "${{ secrets.DEVPROOF_APP_URL }}" ]; then
+            echo "DEVPROOF_APP_URL secret is not set. Configure it in GitHub repository secrets."
+            exit 1
+          fi
+
+          HEALTH_URL="${{ secrets.DEVPROOF_APP_URL }}/api/health"
+          echo "Pinging $HEALTH_URL ..."
+
+          HTTP_STATUS=$(curl -sS -o response.json -w "%{http_code}" \
+            -H "x-health-secret: ${{ secrets.HEALTH_CHECK_SECRET }}" \
+            "$HEALTH_URL")
+
+          cat response.json
+          echo ""
+          echo "HTTP status: $HTTP_STATUS"
+
+          if [ "$HTTP_STATUS" -ne 200 ]; then
+            echo "Health check failed with status $HTTP_STATUS"
+            exit 1
+          fi
